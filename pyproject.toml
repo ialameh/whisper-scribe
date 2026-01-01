@@ -1,0 +1,78 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "whisper-scribe"
+version = "1.1.0"
+description = "YouTube video transcription using OpenAI Whisper with a beautiful web interface"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [
+    { name = "Issam Alameh" }
+]
+maintainers = [
+    { name = "Issam Alameh" }
+]
+keywords = ["youtube", "transcription", "whisper", "openai", "audio", "speech-to-text", "video"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Web Environment",
+    "Framework :: FastAPI",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: Multimedia :: Video",
+]
+dependencies = [
+    "fastapi>=0.109.0",
+    "uvicorn[standard]>=0.27.0",
+    "yt-dlp>=2024.3.10",
+    "openai>=1.10.0",
+    "python-multipart>=0.0.6",
+    "pydub>=0.25.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.1.0",
+    "pytest-asyncio>=0.24.0",
+    "httpx>=0.26.0",
+]
+
+[project.scripts]
+whisper-scribe = "whisper_scribe.__main__:main"
+
+[project.urls]
+Homepage = "https://pypi.org/project/whisper-scribe/"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/whisper_scribe"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/README.md",
+    "/LICENSE",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "strict"
+
+[tool.coverage.run]
+source = ["src/whisper_scribe"]
+omit = ["*/tests/*"]
+
+[tool.coverage.report]
+fail_under = 100
